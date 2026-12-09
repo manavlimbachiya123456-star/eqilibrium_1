@@ -1,0 +1,222 @@
+{
+  "dataset": {
+    "source": "sklearn.datasets.load_breast_cancer()",
+    "n_samples": 569,
+    "n_features": 30,
+    "class_counts": {
+      "malignant (0)": 212,
+      "benign (1)": 357
+    },
+    "missing_values": 0,
+    "duplicate_rows": 0,
+    "train_size": 455,
+    "test_size": 114,
+    "split": "80/20, stratified, random_state=42"
+  },
+  "eda": {
+    "method": "absolute Pearson correlation with the target, training data only",
+    "top_5_features": [
+      {
+        "feature": "worst concave points",
+        "corr_with_target": -0.7982,
+        "mean_malignant": 0.1828,
+        "mean_benign": 0.0728
+      },
+      {
+        "feature": "worst perimeter",
+        "corr_with_target": -0.7834,
+        "mean_malignant": 140.2582,
+        "mean_benign": 86.5636
+      },
+      {
+        "feature": "mean concave points",
+        "corr_with_target": -0.7799,
+        "mean_malignant": 0.0876,
+        "mean_benign": 0.0249
+      },
+      {
+        "feature": "worst radius",
+        "corr_with_target": -0.7764,
+        "mean_malignant": 20.9671,
+        "mean_benign": 13.3201
+      },
+      {
+        "feature": "mean perimeter",
+        "corr_with_target": -0.7451,
+        "mean_malignant": 114.8306,
+        "mean_benign": 77.6751
+      }
+    ],
+    "observations": [
+      "The five features most correlated with the diagnosis are worst concave points, worst perimeter, mean concave points, worst radius, mean perimeter (|r| between 0.75 and 0.80). For example, 'worst concave points' averages 0.183 in malignant cases and 0.073 in benign cases (training data).",
+      "21 of the 435 feature pairs have |correlation| above 0.9 in the training data. The strongest pair is 'mean radius' and 'mean perimeter' (r = 0.998), so many features carry almost the same information."
+    ]
+  },
+  "cross_validation": {
+    "setup": "StratifiedKFold(n_splits=5, shuffle=True, random_state=42) on the training set",
+    "note": "precision/recall/f1 use benign (1) as positive class; malignant_* use pos_label=0",
+    "results": {
+      "DummyClassifier": {
+        "accuracy": {
+          "mean": 0.6263736263736264,
+          "std": 0.0
+        },
+        "precision": {
+          "mean": 0.6263736263736264,
+          "std": 0.0
+        },
+        "recall": {
+          "mean": 1.0,
+          "std": 0.0
+        },
+        "f1": {
+          "mean": 0.7702702702702703,
+          "std": 0.0
+        },
+        "malignant_recall": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "malignant_precision": {
+          "mean": 0.0,
+          "std": 0.0
+        },
+        "benign_false_alarm_rate": {
+          "mean": 0.0,
+          "std": 0.0
+        }
+      },
+      "LogisticRegression": {
+        "accuracy": {
+          "mean": 0.9780219780219781,
+          "std": 0.009828870230768321
+        },
+        "precision": {
+          "mean": 0.9794715236366779,
+          "std": 0.01622860446208697
+        },
+        "recall": {
+          "mean": 0.9859649122807017,
+          "std": 0.013128622409733132
+        },
+        "f1": {
+          "mean": 0.9825442464894886,
+          "std": 0.007752336477690741
+        },
+        "malignant_recall": {
+          "mean": 0.9647058823529411,
+          "std": 0.028817526385684453
+        },
+        "malignant_precision": {
+          "mean": 0.9769747899159664,
+          "std": 0.021428406656146867
+        },
+        "benign_false_alarm_rate": {
+          "mean": 0.014035087719298244,
+          "std": 0.013128622409733127
+        }
+      },
+      "RandomForestClassifier": {
+        "accuracy": {
+          "mean": 0.9626373626373628,
+          "std": 0.01785502946073838
+        },
+        "precision": {
+          "mean": 0.9721943573667712,
+          "std": 0.017182458455308733
+        },
+        "recall": {
+          "mean": 0.9684210526315787,
+          "std": 0.025784102555612396
+        },
+        "f1": {
+          "mean": 0.9700273492058795,
+          "std": 0.014628160171135949
+        },
+        "malignant_recall": {
+          "mean": 0.9529411764705881,
+          "std": 0.029994232432898744
+        },
+        "malignant_precision": {
+          "mean": 0.9493362193362194,
+          "std": 0.04047376996824085
+        },
+        "benign_false_alarm_rate": {
+          "mean": 0.031578947368421054,
+          "std": 0.0257841025556124
+        }
+      }
+    }
+  },
+  "model_selection": {
+    "rule": "Exclude the Dummy baseline, keep models whose mean CV malignant recall is within 0.01 of the best, then pick the lowest CV benign false alarm rate.",
+    "best_malignant_recall": 0.9647058823529411,
+    "shortlist": [
+      "LogisticRegression"
+    ],
+    "selected_model": "LogisticRegression"
+  },
+  "test_set": {
+    "accuracy": 0.9824561403508771,
+    "precision_benign": 0.9861111111111112,
+    "recall_benign": 0.9861111111111112,
+    "f1_benign": 0.9861111111111112,
+    "malignant_recall": 0.9761904761904762,
+    "malignant_precision": 0.9761904761904762,
+    "malignant_cases_total": 42,
+    "malignant_predicted_as_benign": 1,
+    "benign_cases_total": 72,
+    "benign_predicted_as_malignant": 1,
+    "confusion_matrix": {
+      "labels": [
+        "malignant (0)",
+        "benign (1)"
+      ],
+      "rows": "true class",
+      "columns": "predicted class",
+      "matrix": [
+        [
+          41,
+          1
+        ],
+        [
+          1,
+          71
+        ]
+      ]
+    },
+    "classification_report": {
+      "malignant": {
+        "precision": 0.9761904761904762,
+        "recall": 0.9761904761904762,
+        "f1-score": 0.9761904761904762,
+        "support": 42.0
+      },
+      "benign": {
+        "precision": 0.9861111111111112,
+        "recall": 0.9861111111111112,
+        "f1-score": 0.9861111111111112,
+        "support": 72.0
+      },
+      "accuracy": 0.9824561403508771,
+      "macro avg": {
+        "precision": 0.9811507936507937,
+        "recall": 0.9811507936507937,
+        "f1-score": 0.9811507936507937,
+        "support": 114.0
+      },
+      "weighted avg": {
+        "precision": 0.9824561403508771,
+        "recall": 0.9824561403508771,
+        "f1-score": 0.9824561403508771,
+        "support": 114.0
+      }
+    }
+  },
+  "environment": {
+    "python": "3.12.10",
+    "scikit-learn": "1.9.1",
+    "pandas": "3.1.2",
+    "numpy": "2.5.5"
+  }
+}
